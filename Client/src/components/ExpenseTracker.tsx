@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
 
 import ExpenseForm from "./ExpenseForm";
 import ExpenseList from "./ExpenseList";
@@ -9,6 +10,7 @@ import CategoryAnalytics from "./CategoryAnalytics";
 import BudgetTracker from "./BudgetTracker";
 import ExpenseInsights from "./ExpenseInsights";
 import MonthlyAnalysis from "./MonthlyAnalysis";
+import { downloadExpensesCSV } from "../utils/expenseUtils";
 
 import "./ExpenseTracker.css";
 
@@ -21,14 +23,46 @@ function ExpenseTracker() {
   // ==============================
 
   const [expenses, setExpenses] = useState<Expense[]>(() => {
+  try {
     const saved = localStorage.getItem("expenses");
 
-    if (saved) {
-      return JSON.parse(saved);
+    if (!saved) {
+      return [];
     }
 
+    const parsedData: unknown = JSON.parse(saved);
+
+    // Check whether saved data is an array
+    if (!Array.isArray(parsedData)) {
+      return [];
+    }
+
+    // Validate every expense
+    const isValidData = parsedData.every((expense) => {
+      return (
+        typeof expense.title === "string" &&
+        expense.title.trim() !== "" &&
+        typeof expense.amount === "number" &&
+        Number.isFinite(expense.amount) &&
+        expense.amount > 0 &&
+        typeof expense.category === "string" &&
+        expense.category.trim() !== "" &&
+        typeof expense.date === "string" &&
+        !Number.isNaN(Date.parse(expense.date))
+      );
+    });
+
+
+    if (!isValidData) {
+      return [];
+    }
+
+    return parsedData as Expense[];
+  } catch (error) {
+    console.error("Error loading expenses:", error);
     return [];
-  });
+  }
+});
 
 
   // ==============================
@@ -83,18 +117,31 @@ function ExpenseTracker() {
   const [editingExpense, setEditingExpense] =
     useState<Expense | null>(null);
 
+    const isInitialMount = useRef(true);
+
 
   // ==============================
   // Save expenses whenever they change
   // ==============================
 
   useEffect(() => {
+  if (isInitialMount.current) {
+    isInitialMount.current = false;
+    return;
+  }
+
+  try {
     localStorage.setItem(
       "expenses",
       JSON.stringify(expenses)
     );
-  }, [expenses]);
-
+  } catch (error) {
+    console.error("Error saving expenses:", error);
+    alert(
+      "Unable to save expenses. Please check your browser storage."
+    );
+  }
+}, [expenses]);
 
   // ==============================
   // Delete one expense
@@ -328,6 +375,13 @@ function ExpenseTracker() {
 
       <br />
       <br />
+
+      <button
+  className="export-btn"
+  onClick={() => downloadExpensesCSV(expenses)}
+>
+  📥 Export Expenses CSV
+</button>
 
 
       {/* ==============================

@@ -15,3 +15,58 @@ export function getCategoryTotals(
 
   return categoryTotals;
 }
+
+
+
+export function downloadExpensesCSV(expenses: Expense[]) {
+  if (expenses.length === 0) {
+    alert("No expenses available to export.");
+    return;
+  }
+
+  // CSV column headings
+  const headers = ["Title", "Amount", "Category", "Date"];
+
+  // Convert each expense into a CSV row
+  const rows = expenses.map((expense) => [
+    expense.title,
+    expense.amount,
+    expense.category,
+    expense.date,
+  ]);
+
+  // Escape commas, quotes and special characters
+  const escapeCSV = (value: string | number) => {
+    let text = String(value);
+
+    // Prevent spreadsheet formula injection in text fields
+    if (/^[\t\r ]*[=+\-@]/.test(text)) {
+      text = "'" + text;
+    }
+
+    return `"${text.replace(/"/g, '""')}"`;
+  };
+
+  // Generate CSV content
+  const csvContent = [
+    headers.map(escapeCSV).join(","),
+    ...rows.map((row) => row.map(escapeCSV).join(",")),
+  ].join("\n");
+
+  // Create downloadable file
+  const blob = new Blob(["\uFEFF" + csvContent], {
+    type: "text/csv;charset=utf-8;",
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "expense-report.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+}
