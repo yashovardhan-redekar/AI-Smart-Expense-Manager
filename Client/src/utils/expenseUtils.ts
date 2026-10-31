@@ -70,3 +70,30 @@ export function downloadExpensesCSV(expenses: Expense[]) {
 
   URL.revokeObjectURL(url);
 }
+export function getFilteredExpenses(
+  expenses: Expense[],
+  searchText: string,
+  selectedCategory: string
+): Expense[] {
+
+  return expenses.filter((expense) => {
+
+    // Search filter
+    const matchesSearch =
+      expense.title
+        .toLowerCase()
+        .includes(searchText.toLowerCase());
+
+    // Category filter
+    const categoryFilter =
+      selectedCategory.trim().toLowerCase();
+
+    const matchesCategory =
+      categoryFilter === "" ||
+      categoryFilter === "all" ||
+      categoryFilter === "all categories" ||
+      expense.category.toLowerCase() === categoryFilter;
+
+    return matchesSearch && matchesCategory;
+  });
+}

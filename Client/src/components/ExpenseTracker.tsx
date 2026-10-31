@@ -10,7 +10,10 @@ import CategoryAnalytics from "./CategoryAnalytics";
 import BudgetTracker from "./BudgetTracker";
 import ExpenseInsights from "./ExpenseInsights";
 import MonthlyAnalysis from "./MonthlyAnalysis";
-import { downloadExpensesCSV } from "../utils/expenseUtils";
+import {
+  downloadExpensesCSV,
+  getFilteredExpenses
+} from "../utils/expenseUtils";
 
 import "./ExpenseTracker.css";
 
@@ -105,7 +108,11 @@ function ExpenseTracker() {
 
   const [selectedCategory, setSelectedCategory] =
     useState("");
-
+const filteredExpenses = getFilteredExpenses(
+  expenses,
+  searchText,
+  selectedCategory
+);
 
   // ==============================
   // Editing states
@@ -376,11 +383,11 @@ function ExpenseTracker() {
       <br />
       <br />
 
-      <button
+     <button
   className="export-btn"
-  onClick={() => downloadExpensesCSV(expenses)}
+  onClick={() => downloadExpensesCSV(filteredExpenses)}
 >
-  📥 Export Expenses CSV
+  📥 Export Filtered Expenses CSV
 </button>
 
 

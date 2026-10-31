@@ -1,6 +1,7 @@
 import type { Expense } from "../types/Expense";
 import ExpenseItem from "./ExpenseItem";
 import "./ExpenseList.css";
+import { getFilteredExpenses } from "../utils/expenseUtils";
 
 type ExpenseListProps = {
   expenses: Expense[];
@@ -22,26 +23,11 @@ function ExpenseList({
   // Filter Expenses
   // ==============================
 
-  const filteredExpenses = expenses.filter((expense) => {
-
-    // Search filter
-    const matchesSearch =
-      expense.title
-        .toLowerCase()
-        .includes(searchText.toLowerCase());
-
-    // Category filter
-    const categoryFilter =
-      selectedCategory.trim().toLowerCase();
-
-    const matchesCategory =
-      categoryFilter === "" ||
-      categoryFilter === "all" ||
-      categoryFilter === "all categories" ||
-      expense.category.toLowerCase() === categoryFilter;
-
-    return matchesSearch && matchesCategory;
-  });
+  const filteredExpenses = getFilteredExpenses(
+  expenses,
+  searchText,
+  selectedCategory
+);
 
 
   // ==============================
