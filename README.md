@@ -92,3 +92,11 @@ Computer Engineering
 ---
 
 *Developed as a practical project to explore modern web development and personal expense management.*
+
+## Screenshots
+
+### Light Mode
+![Dashboard Light Mode](Screenshots/dashboard-light.png)
+
+### Dark Mode
+![Dashboard Dark Mode](Screenshots/dashboard-dark.png)
