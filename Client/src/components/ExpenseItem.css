@@ -1,151 +1,138 @@
+
 .expense-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 
-  background-color: white;
+  background: linear-gradient(145deg, #ffffff, #f8fbff);
 
-  padding: 20px;
-  margin-bottom: 16px;
+  padding: 24px;
+  margin-bottom: 18px;
 
-  border-radius: 14px;
+  border-radius: 16px;
+  border: 1px solid #e5eaf0;
 
-  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
 }
 
 .expense-card:hover {
   transform: translateY(-4px);
-
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
 }
 
-
-/* ==============================
-   Expense Details
-   ============================== */
+/* Expense Details */
 
 .expense-details {
   flex: 1;
+  min-width: 0;
 }
 
 .expense-details h3 {
-  margin: 0 0 8px;
-
-  color: #2c3e50;
-
-  font-size: 20px;
-
-  font-weight: 600;
+  margin: 0 0 12px;
+  color: #1e293b;
+  font-size: 21px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .expense-details p {
-  margin: 5px 0;
-
-  color: #555;
-
+  margin: 8px 0;
+  color: #64748b;
   font-size: 15px;
+  line-height: 1.5;
 }
 
+.expense-details strong {
+  color: #334155;
+}
 
-/* ==============================
-   Button Group
-   ============================== */
+/* Button Group */
 
 .button-group {
   display: flex;
-
+  flex-shrink: 0;
   gap: 10px;
-
-  margin-left: 20px;
+  margin-left: 10px;
 }
 
+/* Common Button Styling */
 
-/* ==============================
-   Edit Button
-   ============================== */
+.edit-btn,
+.delete-btn {
+  border: none;
+  padding: 11px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.edit-btn:focus-visible,
+.delete-btn:focus-visible {
+  outline: 3px solid #94a3b8;
+  outline-offset: 3px;
+}
+
+/* Edit Button */
 
 .edit-btn {
-  background-color: #ffc107;
-
-  color: #212529;
-
-  border: none;
-
-  padding: 10px 16px;
-
-  border-radius: 8px;
-
-  cursor: pointer;
-
-  font-size: 14px;
-
-  font-weight: 500;
-
-  transition: 0.3s;
+  background-color: #fff3cd;
+  color: #856404;
 }
 
 .edit-btn:hover {
-  background-color: #e0a800;
-
-  transform: translateY(-1px);
+  background-color: #ffe69c;
+  transform: translateY(-2px);
 }
 
-
-/* ==============================
-   Delete Button
-   ============================== */
+/* Delete Button */
 
 .delete-btn {
-  background-color: #dc3545;
-
-  color: white;
-
-  border: none;
-
-  padding: 10px 16px;
-
-  border-radius: 8px;
-
-  cursor: pointer;
-
-  font-size: 14px;
-
-  font-weight: 500;
-
-  transition: 0.3s;
+  background-color: #fee2e2;
+  color: #b91c1c;
 }
 
 .delete-btn:hover {
-  background-color: #b02a37;
-
-  transform: translateY(-1px);
+  background-color: #fecaca;
+  transform: translateY(-2px);
 }
 
-
-/* ==============================
-   Mobile Responsive
-   ============================== */
+/* Mobile Responsive */
 
 @media (max-width: 600px) {
-
   .expense-card {
     flex-direction: column;
-
     align-items: stretch;
+    gap: 18px;
+    padding: 20px;
+  }
 
-    gap: 15px;
+  .expense-details h3 {
+    font-size: 19px;
   }
 
   .button-group {
     margin-left: 0;
-
     justify-content: flex-end;
   }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .expense-card,
+  .edit-btn,
+  .delete-btn {
+    transition: none;
+  }
+
+  .expense-card:hover,
+  .edit-btn:hover,
+  .delete-btn:hover {
+    transform: none;
+  }
 }

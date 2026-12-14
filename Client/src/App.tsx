@@ -39,7 +39,6 @@ import ExpenseTracker from "./components/ExpenseTracker";
 import ThemeButton from "./components/ThemeButton";
 import { ThemeProvider } from "./context/ThemeContext";
 import ThemeContext from "./context/ThemeContext";
-import UserList from "./components/UserList";
 
 function AppContent() {
   const { theme } = useContext(ThemeContext);
@@ -48,7 +47,6 @@ function AppContent() {
     <div className={`app ${theme}`}>
       <ThemeButton />
       <ExpenseTracker />
-      <UserList />
     </div>
   );
 }

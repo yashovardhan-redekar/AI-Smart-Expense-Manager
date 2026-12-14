@@ -183,6 +183,9 @@
   }
 }
 
+
+/* Main Application */
+
 .app {
   min-height: 100vh;
   padding: 20px;
@@ -190,12 +193,43 @@
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Light Theme */
+
 .app.light {
-  background-color: #ffffff;
-  color: #222222;
+  --app-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e5eaf0;
+  --accent-color: #0875df;
+  --shadow-color: rgba(0, 0, 0, 0.06);
+
+  background-color: var(--app-bg);
+  color: var(--text-primary);
 }
 
+/* Dark Theme */
+
 .app.dark {
-  background-color: #121212;
-  color: #ffffff;
+  --app-bg: #0f172a;
+  --card-bg: #1e293b;
+  --input-bg: #263449;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --border-color: #334155;
+  --accent-color: #60a5fa;
+  --shadow-color: rgba(0, 0, 0, 0.20);
+
+  background-color: var(--app-bg);
+  color: var(--text-primary);
 }
+
+/* Smooth Theme Transition */
+
+.app,
+.app * {
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 0.25s;
+}
+

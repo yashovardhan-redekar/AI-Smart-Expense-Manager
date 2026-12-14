@@ -86,7 +86,9 @@ if (date > today) {
   onSubmit={handleSubmit}
   className="form-container"
 >
-
+ <h2 className="form-title">
+    {editingIndex !== null ? "Update Expense" : "Add New Expense"}
+  </h2>
       <input
         type="text"
         placeholder="Expense Title"

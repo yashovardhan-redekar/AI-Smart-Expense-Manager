@@ -1,72 +1,130 @@
+
+/* Main Form Container */
+
 .form-container {
-  background: white;
-  padding: 25px;
-  margin: 25px 0;
-  border-radius: 14px;
-  border: 1px solid #e9ecef;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(145deg, #ffffff, #f8fbff);
+  padding: 28px;
+  margin: 30px 0;
+  border-radius: 16px;
+  border: 1px solid #e5eaf0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
-.form-container input {
+/* Input Fields and Dropdown */
+
+.form-container input,
+.form-container select {
+  display: block;
   width: 100%;
   box-sizing: border-box;
-  padding: 13px 15px;
-  margin-bottom: 5px;
-  border: 2px solid #ddd;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+
+  border: 1.5px solid #dbe2ea;
   border-radius: 10px;
+
+  background: #ffffff;
+  color: #334155;
   font-size: 15px;
-  transition: 0.3s;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
-.form-container input:focus {
+/* Focus Effect */
+
+.form-container input:focus,
+.form-container select:focus {
   outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 7px rgba(0, 123, 255, 0.15);
+  border-color: #0875df;
+  box-shadow: 0 0 0 3px rgba(8, 117, 223, 0.12);
 }
 
-.form-btn {
-  background: #007bff;
-  color: white;
+/* Placeholder */
+
+.form-container input::placeholder {
+  color: #94a3b8;
+}
+
+/* Buttons */
+
+.form-btn,
+.cancel-btn {
   border: none;
-  padding: 12px 20px;
+  padding: 13px 22px;
   border-radius: 9px;
   cursor: pointer;
   font-size: 15px;
-  font-weight: 500;
-  transition: 0.3s;
+  font-weight: 600;
+
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.form-btn:focus-visible,
+.cancel-btn:focus-visible {
+  outline: 3px solid #94a3b8;
+  outline-offset: 3px;
+}
+
+/* Add / Update Button */
+
+.form-btn {
+  background: #0875df;
+  color: white;
 }
 
 .form-btn:hover {
-  background: #0056b3;
-  transform: translateY(-1px);
+  background: #075db2;
+  transform: translateY(-2px);
 }
 
+/* Cancel Button */
+
 .cancel-btn {
-  background: #6c757d;
+  background: #64748b;
   color: white;
-  border: none;
-  padding: 12px 20px;
   margin-left: 10px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 15px;
-  font-weight: 500;
-  transition: 0.3s;
 }
 
 .cancel-btn:hover {
-  background: #495057;
-  transform: translateY(-1px);
+  background: #475569;
+  transform: translateY(-2px);
 }
+
+/* Mobile Responsive */
 
 @media (max-width: 600px) {
   .form-container {
-    padding: 18px;
+    padding: 20px;
   }
 
   .form-btn,
   .cancel-btn {
     width: 100%;
-    margin: 5px 0;
+    margin: 6px 0;
   }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .form-btn,
+  .cancel-btn {
+    transition: none;
+  }
+
+  .form-btn:hover,
+  .cancel-btn:hover {
+    transform: none;
+  }
+}
+
+.form-title {
+  color: #1e293b;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e5eaf0;
 }
