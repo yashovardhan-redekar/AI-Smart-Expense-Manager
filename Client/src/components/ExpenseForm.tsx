@@ -37,8 +37,10 @@ function ExpenseForm({
   return;
 }
 
-if (Number(amount) <= 0) {
-  alert("Amount must be greater than 0");
+const numericAmount = Number(amount);
+
+if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+  alert("Please enter a valid amount greater than 0");
   return;
 }
 
@@ -49,12 +51,13 @@ if (date > today) {
   return;
 }
 
-    const newExpense: Expense = {
-      title,
-      amount: Number(amount),
-      category,
-      date,
-    };
+   
+const newExpense: Expense = {
+  title: title.trim(),
+  amount: numericAmount,
+  category: category.trim(),
+  date,
+};
 
     // EDIT EXISTING EXPENSE
     if (editingIndex !== null) {

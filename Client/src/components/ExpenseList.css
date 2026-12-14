@@ -3,11 +3,13 @@
 
 .list-container {
   margin-top: 30px;
-  background: linear-gradient(145deg, #ffffff, #f8fbff);
+  background: var(--card-bg);
+  color: var(--text-primary);
   padding: 28px;
   border-radius: 16px;
-  border: 1px solid #e5eaf0;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 14px var(--shadow-color);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 /* Expense List Heading */
@@ -15,24 +17,55 @@
 .list-container h2 {
   margin: 0 0 24px;
   padding-bottom: 15px;
-
-  color: #1e293b;
+  color: var(--text-primary);
   font-size: 25px;
   font-weight: 700;
-
-  border-bottom: 2px solid #e5eaf0;
+  border-bottom: 2px solid var(--border-color);
 }
 
 /* Empty Expense Message */
 
 .list-container > p {
   text-align: center;
-  color: #64748b;
-  background: #f8fafc;
+  color: var(--text-secondary);
+  background: var(--app-bg);
   padding: 25px;
   border-radius: 12px;
   font-size: 16px;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--border-color);
+}
+
+/* Empty State */
+
+.empty-state {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+}
+
+.empty-state-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 350px;
 }
 
 /* Mobile Responsive */
@@ -52,5 +85,6 @@
 @media (prefers-reduced-motion: reduce) {
   .list-container {
     scroll-behavior: auto;
+    transition: none;
   }
 }

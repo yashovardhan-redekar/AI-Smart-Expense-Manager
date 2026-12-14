@@ -1,7 +1,11 @@
+
+import "./Footer.css";
+
 function Footer() {
   return (
-    <footer>
-      Made by Yashovardhan ❤️
+    <footer className="app-footer">
+      <p>Made with ❤️ by Yashovardhan</p>
+      <span>Smart Expense Manager</span>
     </footer>
   );
 }

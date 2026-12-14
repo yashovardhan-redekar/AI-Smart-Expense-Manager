@@ -1,16 +1,19 @@
+
 .budget-container {
-  background: white;
+  background: var(--card-bg);
+  color: var(--text-primary);
   padding: 25px;
   margin: 25px 0;
   border-radius: 14px;
-  border: 1px solid #e9ecef;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .budget-container h2 {
   margin-top: 0;
   margin-bottom: 20px;
-  color: #2c3e50;
+  color: var(--text-primary);
   font-size: 24px;
 }
 
@@ -18,21 +21,28 @@
   width: 100%;
   box-sizing: border-box;
   padding: 13px 15px;
-  border: 2px solid #ddd;
+  border: 2px solid var(--border-color);
   border-radius: 10px;
   font-size: 15px;
   margin-bottom: 18px;
+  background: var(--input-bg);
+  color: var(--text-primary);
   transition: 0.3s;
+}
+
+.budget-container input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
 }
 
 .budget-container input:focus {
   outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 7px rgba(0, 123, 255, 0.15);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 7px var(--shadow-color);
 }
 
 .budget-container p {
-  color: #555;
+  color: var(--text-secondary);
   font-size: 15px;
   margin: 10px 0;
 }
@@ -40,7 +50,8 @@
 .budget-progress {
   width: 100%;
   height: 18px;
-  background: #e9ecef;
+  background: var(--app-bg);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   overflow: hidden;
   margin: 15px 0;
@@ -48,7 +59,7 @@
 
 .budget-progress-bar {
   height: 100%;
-  background: #007bff;
+  background: var(--accent-color);
   border-radius: 20px;
   transition: width 0.4s ease;
 }
@@ -60,5 +71,13 @@
 
   .budget-container h2 {
     font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .budget-container,
+  .budget-container input,
+  .budget-progress-bar {
+    transition: none;
   }
 }

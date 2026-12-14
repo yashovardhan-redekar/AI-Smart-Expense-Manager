@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import ThemeContext from "../context/ThemeContext";
 import "./ThemeButton.css";
@@ -7,12 +8,21 @@ function ThemeButton() {
 
   return (
     <div className={`theme-container ${theme}`}>
-      <h2>
-        {theme === "light" ? "☀️ Light Mode" : "🌙 Dark Mode"}
-      </h2>
-
-      <button onClick={toggleTheme}>
-        Toggle Theme
+      <button
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={
+          theme === "light"
+            ? "Switch to dark mode"
+            : "Switch to light mode"
+        }
+        title={
+          theme === "light"
+            ? "Switch to dark mode"
+            : "Switch to light mode"
+        }
+      >
+        {theme === "light" ? "🌙" : "☀️"}
       </button>
     </div>
   );

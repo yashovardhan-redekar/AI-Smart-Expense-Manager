@@ -39,11 +39,31 @@ function ExpenseList({
 
       <h2>📋 Expense List</h2>
 
-      {filteredExpenses.length === 0 ? (
+     {filteredExpenses.length === 0 ? (
 
-        <p>No expenses found.</p>
+  expenses.length === 0 ? (
 
-      ) : (
+    <div className="empty-state">
+      <div className="empty-state-icon">💸</div>
+      <h3>No expenses yet!</h3>
+      <p>
+        Start tracking your spending by adding your first expense.
+      </p>
+    </div>
+
+  ) : (
+
+    <div className="empty-state">
+      <div className="empty-state-icon">🔍</div>
+      <h3>No matching expenses</h3>
+      <p>
+        Try changing your search or category filter.
+      </p>
+    </div>
+
+  )
+
+) : (
 
         filteredExpenses.map((expense) => {
 

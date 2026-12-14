@@ -1,72 +1,68 @@
+
 .expense-container {
   max-width: 1100px;
   margin: 40px auto;
   padding: 25px;
 }
 
-/* ==============================
-   Title
-   ============================== */
+/* Title */
 
 .title {
   text-align: center;
-  color: #2c3e50;
+  color: var(--text-primary);
   margin-bottom: 25px;
   font-size: 40px;
 }
 
-
-/* ==============================
-   Search Box
-   ============================== */
+/* Search Box */
 
 .search-box {
   width: 100%;
   box-sizing: border-box;
   padding: 15px 18px;
-  border: 2px solid #ddd;
+  border: 2px solid var(--border-color);
   border-radius: 12px;
   margin: 20px 0 12px;
   font-size: 16px;
+  background: var(--input-bg);
+  color: var(--text-primary);
   transition: 0.3s;
+}
+
+.search-box::placeholder {
+  color: var(--text-secondary);
 }
 
 .search-box:focus {
   outline: none;
-  border-color: #007bff;
-  box-shadow: 0 0 8px rgba(0, 123, 255, 0.15);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--shadow-color);
 }
 
-
-/* ==============================
-   Category Filter
-   ============================== */
+/* Category Filter */
 
 .category-filter {
   padding: 12px 16px;
-  border: 2px solid #ddd;
+  border: 2px solid var(--border-color);
   border-radius: 10px;
-  background: white;
-  color: #2c3e50;
+  background: var(--input-bg);
+  color: var(--text-primary);
   font-size: 15px;
   cursor: pointer;
   margin-right: 10px;
   transition: 0.3s;
 }
 
-.category-filter:hover {
-  border-color: #007bff;
+.category-filter:hover,
+.category-filter:focus {
+  border-color: var(--accent-color);
 }
 
 .category-filter:focus {
   outline: none;
-  border-color: #007bff;
 }
 
-
-/* ==============================
-   Clear Filters Button
-   ============================== */
+/* Clear Filters Button */
 
 .clear-filter-btn {
   padding: 12px 18px;
@@ -83,10 +79,7 @@
   background: #495057;
 }
 
-
-/* ==============================
-   Clear All Expenses Button
-   ============================== */
+/* Clear All Expenses Button */
 
 .clear-btn {
   background: #dc3545;
@@ -102,29 +95,7 @@
   background: #b02a37;
 }
 
-
-/* ==============================
-   Mobile Responsive
-   ============================== */
-
-@media (max-width: 600px) {
-
-  .expense-container {
-    margin: 20px auto;
-    padding: 15px;
-  }
-
-  .title {
-    font-size: 30px;
-  }
-
-  .category-filter,
-  .clear-filter-btn {
-    margin-top: 8px;
-    margin-bottom: 8px;
-  }
-
-}
+/* Export Button */
 
 .export-btn {
   padding: 12px 18px;
@@ -146,4 +117,23 @@
 .export-btn:focus-visible {
   outline: 3px solid #75b798;
   outline-offset: 3px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+  .expense-container {
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .category-filter,
+  .clear-filter-btn {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
 }

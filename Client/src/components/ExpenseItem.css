@@ -1,27 +1,34 @@
 
+/* Expense Card */
+
 .expense-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
 
-  background: linear-gradient(145deg, #ffffff, #f8fbff);
+  background: var(--card-bg);
+  color: var(--text-primary);
 
   padding: 24px;
   margin-bottom: 18px;
 
   border-radius: 16px;
-  border: 1px solid #e5eaf0;
+  border: 1px solid var(--border-color);
 
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 14px var(--shadow-color);
 
-  transition: transform 0.25s ease,
-              box-shadow 0.25s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .expense-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px var(--shadow-color);
 }
 
 /* Expense Details */
@@ -33,7 +40,7 @@
 
 .expense-details h3 {
   margin: 0 0 12px;
-  color: #1e293b;
+  color: var(--text-primary);
   font-size: 21px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -41,13 +48,13 @@
 
 .expense-details p {
   margin: 8px 0;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 15px;
   line-height: 1.5;
 }
 
 .expense-details strong {
-  color: #334155;
+  color: var(--text-primary);
 }
 
 /* Button Group */
@@ -69,37 +76,39 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 0.2s ease,
-              transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .edit-btn:focus-visible,
 .delete-btn:focus-visible {
-  outline: 3px solid #94a3b8;
+  outline: 3px solid var(--accent-color);
   outline-offset: 3px;
 }
 
 /* Edit Button */
 
 .edit-btn {
-  background-color: #fff3cd;
+  background: #fff3cd;
   color: #856404;
 }
 
 .edit-btn:hover {
-  background-color: #ffe69c;
+  background: #ffe69c;
   transform: translateY(-2px);
 }
 
 /* Delete Button */
 
 .delete-btn {
-  background-color: #fee2e2;
+  background: #fee2e2;
   color: #b91c1c;
 }
 
 .delete-btn:hover {
-  background-color: #fecaca;
+  background: #fecaca;
   transform: translateY(-2px);
 }
 
@@ -122,6 +131,8 @@
     justify-content: flex-end;
   }
 }
+
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .expense-card,

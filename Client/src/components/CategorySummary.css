@@ -1,14 +1,18 @@
+
 .category-summary {
-  background-color: white;
+  background: var(--card-bg);
+  color: var(--text-primary);
   padding: 20px;
   margin-top: 25px;
   border-radius: 12px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 10px var(--shadow-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .category-summary h2 {
   margin-bottom: 20px;
-  color: #2c3e50;
+  color: var(--text-primary);
   text-align: center;
 }
 
@@ -17,7 +21,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 0;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .category-item:last-child {
@@ -27,17 +31,17 @@
 .category-name {
   font-size: 17px;
   font-weight: bold;
-  color: #444;
+  color: var(--text-primary);
 }
 
 .category-amount {
   font-size: 18px;
   font-weight: bold;
-  color: #007bff;
+  color: var(--accent-color);
 }
 
 .category-summary p {
   text-align: center;
-  color: #777;
+  color: var(--text-secondary);
   font-style: italic;
 }

@@ -10,6 +10,7 @@ import CategoryAnalytics from "./CategoryAnalytics";
 import BudgetTracker from "./BudgetTracker";
 import ExpenseInsights from "./ExpenseInsights";
 import MonthlyAnalysis from "./MonthlyAnalysis";
+import Footer from "./Footer";
 import {
   downloadExpensesCSV,
   getFilteredExpenses
@@ -154,15 +155,27 @@ const filteredExpenses = getFilteredExpenses(
   // Delete one expense
   // ==============================
 
-  const deleteExpense = (indexToDelete: number) => {
+  
+const deleteExpense = (indexToDelete: number) => {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this expense?"
+  );
 
-    setExpenses(
-      expenses.filter(
+  if (confirmDelete) {
+    setExpenses((currentExpenses) =>
+      currentExpenses.filter(
         (_, index) => index !== indexToDelete
       )
     );
 
-  };
+    // Cancel editing if the deleted expense was being edited
+    if (editingIndex === indexToDelete) {
+      setEditingIndex(null);
+      setEditingExpense(null);
+    }
+  }
+};
+
 
 
   // ==============================
@@ -435,6 +448,7 @@ const filteredExpenses = getFilteredExpenses(
       <TotalExpense
         expenses={expenses}
       />
+      <Footer />
 
     </div>
 
